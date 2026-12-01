@@ -1,0 +1,400 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,margin=1.03in,top=0.90in,bottom=0.95in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array}
+\usepackage[T1]{fontenc}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\paperauthor}{JA Royce (Shentu Jinhui)}
+\hypersetup{pdftitle={Two Necessary Conditions for Solutions to Erdős Problem 307},pdfauthor={\paperauthor},pdfsubject={Prime reciprocal sums and exact computational certificates}}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{2.2pt}
+\setlength{\emergencystretch}{1.25em}
+\setlength{\abovedisplayskip}{8pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{8pt plus 2pt minus 2pt}
+\setcounter{secnumdepth}{2}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem*{theorema}{Theorem A}
+\newtheorem*{theoremb}{Theorem B}
+\newcommand{\leg}[2]{\left(\frac{#1}{#2}\right)}
+\newcommand{\file}[1]{\texttt{\detokenize{#1}}}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Two Necessary Conditions for Solutions\\[3pt] to Erd\H{o}s Problem 307\par}
+\vspace{9pt}
+{\large \paperauthor\par}
+\vspace{4pt}
+{\normalsize Working manuscript \enspace$\cdot$\enspace December 1, 2026\par}
+\end{center}
+\begin{abstract}
+Can two finite sets of primes have reciprocal sums whose product is one?
+We study the union of the two sets under two different hypotheses. If the
+union consists entirely of odd primes, it must contain at least \(1{,}414\)
+primes. A relation among 326 quadratic-character equations rules out the
+limiting case of \(1{,}412\) primes. If the union contains exactly 61
+primes, it must contain each of the 34 primes at most 139. This second
+conclusion uses a computer-assisted exhaustion of possible least omitted
+primes. We give the character certificate in full, derive the identities
+used in the exhaustion, and identify the finite computations on which the
+second conclusion depends. The existence of a pair remains open.
+\end{abstract}
+\noindent\textit{2020 Mathematics Subject Classification.} 11A25, 11A41, 11Y50.\\
+\textit{Keywords.} Prime reciprocal sums, arithmetic derivative, quadratic residues, computer-assisted proof.
+
+\section{The problem and the two restrictions}
+For a finite set \(P\) of primes, write \(s(P)=\sum_{p\in P}1/p\). Erd\H{o}s
+Problem 307 \cite{problem} asks whether there exist two finite sets \(P,Q\) such that
+\begin{equation}\label{eq:problem}
+                      s(P)s(Q)=1.
+\end{equation}
+Call \(U=P\cup Q\) the \emph{support}. Neither disjointness nor a restriction
+on its parity is part of the question. Disjointness follows from the equation.
+
+\begin{theorema}[Odd support]
+If \(P,Q\) satisfy \eqref{eq:problem} and \(2\notin U\), then \(\lvert U\rvert\ge 1{,}414\).
+\end{theorema}
+\begin{theoremb}[Support of size 61, computer-assisted]
+If \(P,Q\) satisfy \eqref{eq:problem} and \(\lvert U\rvert=61\), then every prime \(p\le 139\) belongs to \(U\).
+\end{theoremb}
+Bonfioli \cite{bonfioli} reports a lower bound of 61 on the support size,
+with size 60 excluded by computation. The reciprocal-sum estimates there give
+the lower bound \(1{,}412\) for an all-odd support and force all primes
+through 73 at size 61. Theorem A excludes an all-odd support of exactly
+\(1{,}412\). Theorem B adds the thirteen primes from 79 through 139
+to the forced list. Whether a solution exists on 61 primes containing
+all the required primes remains open.
+
+\section{An integer identity for the support}
+For a squarefree positive integer \(n\), put
+\[
+ F(n)=\sum_{p\mid n}n/p,\qquad F(1)=0.
+\]
+On squarefree integers, \(F\) agrees with the arithmetic derivative, the
+function taking each prime to 1 and satisfying the product rule.
+Barbeau gave \eqref{eq:problem} in his discussion of arithmetic-derivative
+two-cycles \cite[p.~178]{barbeau}. Ufnarovski and \AA hlander later
+conjectured that the equation has no solution in distinct primes
+\cite[Conjecture~4]{ua}. For an odd prime \(q\), write \(\leg{x}{q}\)
+for the Legendre symbol.
+
+\begin{lemma}\label{lem:bridge}
+Put \(a=\prod_{p\in P}p\) and \(b=\prod_{q\in Q}q\). Equation
+\eqref{eq:problem} is equivalent to \(F(a)=b,\ F(b)=a\). In that case
+\(\gcd(a,b)=1\). For \(D=ab\) we have \(F(D)=a^2+b^2\), and every odd
+prime \(q\mid D\) satisfies
+\begin{equation}\label{eq:sign}
+                          \leg{D/q}{q}=1 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+For \(p\mid n\), all terms of \(F(n)\) except \(n/p\) vanish modulo \(p\),
+so \(p\nmid F(n)\). Thus \(F(a)/a\) and \(F(b)/b\) are reduced fractions.
+If their product is one, each is the reciprocal of the other, which
+identifies their numerators and denominators as claimed. The converse
+follows by multiplication. Now \(a\) and \(b=F(a)\) are coprime, whence
+\(F(ab)=bF(a)+aF(b)=b^2+a^2\). Reducing this identity modulo \(q\)
+gives \(D/q\equiv a^2+b^2\pmod q\). Precisely one of \(a,b\) is a unit
+modulo \(q\), and its square gives \eqref{eq:sign}.
+\end{proof}
+The arithmetic--geometric mean inequality supplies the second input,
+\begin{equation}\label{eq:mass}
+              \sum_{p\in U}\frac1p=s(P)+s(Q)\ge 2 .
+\end{equation}
+
+\section{A certificate for the all-odd case}
+Let \(H_k\) be the sum of the reciprocals of the first \(k\) \emph{odd}
+primes. If \(a\) and \(b\) are odd, \(F(a)\) has the parity of \(\lvert
+P\rvert\), since each summand is odd. The identities \(F(a)=b\) and
+\(F(b)=a\) imply that both sets have odd size. Their disjoint union
+therefore has even size. As \(H_{1411}<2\), condition \eqref{eq:mass}
+leaves \(1{,}412\) as the only size below \(1{,}414\) to examine.
+
+Suppose \(\lvert U\rvert=1{,}412\), and let \(z=\max U\). The other
+\(1{,}411\) primes contribute at most \(H_{1411}\). Consequently
+\[
+    z\le\left\lfloor\frac{1}{2-H_{1411}}\right\rfloor=15{,}592 .
+\]
+If a prime \(q\) among the first \(1{,}413\) odd primes is absent, the largest
+possible mass is \(H_{1413}-1/q\). Exact rational arithmetic gives
+\[
+ \left\lfloor10^{14} H_{1411}\right\rfloor=199993586642559,\quad
+ \left\lfloor10^{14}(H_{1413}-1/9479)\right\rfloor=199999993348340 .
+\]
+In particular every odd prime through \(9{,}479\) is compulsory.
+Write \(A\) for these \(1{,}174\) primes and \(T\) for the \(643\)
+primes from \(9{,}491\) through \(15{,}583\). Thus \(U=A\cup B\)
+with \(B\subseteq T\) of size 238. The certificate below works for
+\emph{every} choice of \(B\).
+
+Put \(M=\prod_{q\in A}q\). To select \(W\subseteq A\), read the four
+lines below as one hexadecimal integer, top line first. Index the primes
+in \(A\) as \(q_0=3<q_1<\cdots\) and number the bits from the right
+starting at zero. Then \(q_i\in W\) exactly when bit \(i\) is set.
+\begin{center}\small\ttfamily
+b7360ff53e4b6b9d30a3b2d0377cb13597206a9b\\
+49eb05e0fdbc8f63242b323f5acb26e4d76ee9ce\\
+39fef0dffc4618d2346c5cb61a8c818aa27c86e2\\
+961477aa08d9acc4ccfa4401f085a6f267a88c45e
+\end{center}
+The mask has 326 set bits. Its two finite identities are
+\begin{equation}\label{eq:certificate}
+    \prod_{q\in W}\leg{M/q}{q}=-1,\qquad
+    \prod_{q\in W}\leg{t}{q}=1\quad(t\in T).
+\end{equation}
+To verify them, evaluate each symbol by reducing its numerator modulo
+\(q\) and raising it to the power \((q-1)/2\) modulo \(q\). The only
+residues are \(1\) and \(q-1\). Appendix~\ref{sec:verification} gives
+a second implementation using quadratic reciprocity.
+
+\begin{proof}[Proof of Theorem A]
+Under the assumed factorization \(D=M\prod_{t\in B}t\), multiplicativity
+of each Legendre symbol and \eqref{eq:certificate} give
+\[
+ \prod_{q\in W}\leg{D/q}{q}
+ =\left(\prod_{q\in W}\leg{M/q}{q}\right)
+  \prod_{t\in B}\left(\prod_{q\in W}\leg{t}{q}\right)=-1 .
+\]
+Lemma~\ref{lem:bridge} gives \(+1\) for each factor on the left.
+This excludes size \(1{,}412\). The parity and mass arguments exclude
+every smaller size and size \(1{,}413\).
+\end{proof}
+The mask can also be found by linear algebra over \(\mathbb F_2\).
+Replace each negative character by the bit 1. Each compulsory prime
+then supplies a linear equation in the optional inclusion bits. The
+rows indexed by \(W\) sum to a zero coefficient vector with right-hand
+side 1. Verifying this row combination is shorter than reproducing
+the elimination that found it.
+
+\section{Removing the largest prime in a support of size 61}
+Let \(y=\max U\). Call \(U\setminus\{y\}\) the \emph{core}, let \(M\)
+be its product, and put \(S=F(M)/M\). The mass test is \(S+1/y\ge 2\).
+If \(S<2\), this bounds \(y\) by \(M/(2M-F(M))\). The case \(S>2\)
+requires a test that works even when the mass gives no upper bound on \(y\).
+
+\begin{lemma}\label{lem:tail}
+A core extending to a solution satisfies
+\begin{equation}\label{eq:squares}
+          (a\pm b)^2=M+\bigl(F(M)\pm2M\bigr)y .
+\end{equation}
+Orient the two sides so that \(a=my\), with \(mb=M\). The same partition of the core satisfies
+\begin{equation}\label{eq:split}
+              m^2+F(m)F(b)=M,\qquad
+              \left(\frac{F(m)}m+\frac1y\right)\frac{F(b)}b=1 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Since \(y\nmid M\), we have \(F(My)=M+yF(M)\). Use
+\(F(My)=a^2+b^2\) and \(ab=My\) to obtain \eqref{eq:squares}.
+The identities \(F(b)=my\) and \(F(my)=yF(m)+m=b\) give the first
+part of \eqref{eq:split} after eliminating \(y\). The second is
+\eqref{eq:problem} for this orientation.
+\end{proof}
+One can discard a core for every \(y\) by finding an odd divisor
+\(w>1\) of \(F(M)+2M\) or \(F(M)-2M\) with Jacobi symbol
+\(\bigl(\frac{M}{w}\bigr)=-1\). Reduction of the corresponding square
+in \eqref{eq:squares} would make \(M\) a square modulo \(w\), contradicting
+the symbol. This argument also works when \(w\) is composite.
+
+\paragraph{A worked exclusion.}
+Take the primes at most 281, remove 139 and 227, and insert 283 and 349.
+The resulting 60 primes form core 36,793 in the missing-139 enumeration.
+With their product \(M\) and the prime \(w=73{,}516{,}709{,}237\), the
+three congruences modulo \(w\) are
+\[
+ F(M)-2M\equiv 0,\qquad M\equiv59{,}679{,}423{,}089,\qquad
+ M^{(w-1)/2}\equiv -1 \pmod w .
+\]
+Thus \((a-b)^2\equiv M\pmod w\) is impossible for every tail prime.
+The supplementary checker constructs the 60 primes from this description.
+
+\begin{lemma}\label{lem:window}
+Suppose \(S>2\) and \(y\ge Y>0\). For \(r=F(m)/m\), \(s=F(b)/b\),
+and \(\alpha(t)=(t-\sqrt{t^2-4})/2\) on \(t\ge 2\), we have
+\begin{equation}\label{eq:window}
+      \alpha(S+1/Y)-1/Y\ \le\ \min(r,s)\ \le\ \alpha(S).
+\end{equation}
+\end{lemma}
+\begin{proof}
+The positive numbers \(r+1/y\) and \(s\) have product one by
+\eqref{eq:split}, and their sum is \(S+1/y\). The smaller is therefore
+\(\alpha(S+1/y)\). Raising one entry of a pair by \(1/y\) raises its
+minimum by a quantity between 0 and \(1/y\). The result follows from
+\(1/y\le 1/Y\) and the fact that \(\alpha\) decreases on \([2,\infty)\).
+\end{proof}
+Thus one may exhaust the possible smaller sides using \eqref{eq:window}
+and test \eqref{eq:split} on that same partition.
+
+\section{The finite computations for Theorem B}
+Let \(h\) denote the least prime absent from \(U\).
+If \(J_{62}\) is the sum of the first 62 prime reciprocals, a support of
+size 61 omitting \(h\le73\) has mass at most \(J_{62}-1/h\le
+J_{62}-1/73<2\). For \(79\le h\le139\), the computation examines
+supports subject to all smaller primes being present. A branch closes
+when every possible tail has been excluded.
+Table~\ref{tab:branches} identifies the cases. The round numbers
+and identifiers of individual cores refer to the research archive \cite{archive}.
+
+\begin{table}[ht]
+\centering\small
+\caption{Exhaustion by least omitted prime at support size 61.}\label{tab:branches}
+\begin{tabular}{@{}p{0.21\linewidth}p{0.73\linewidth}@{}}
+\toprule
+Least omission & Computation that closes the branch\\
+\midrule
+79, 83, 89, 97, 101, 103 & Finite mass bounds and quadratic-character inconsistency tests (round 2).\\[3pt]
+107 and 109 & One core at 107 and four at 109 require separate tests for arbitrarily large tails. Bounded tails were exhausted (rounds 2--3).\\[3pt]
+113 & Of 50 cores with \(S>2\), 49 close by whole-core tests. For the exceptional core, 397 orientations pass modulus 65,521 and none pass the second modulus 65,519 (round 3).\\[3pt]
+127 and 131 & Round 5 closes the final 118 cores at 127. Round 6 closes 1,382 cores at 131, comprising 930 whole-core exclusions and 452 covered on both sides of the tail cutoff.\\[3pt]
+137 & The recorded remaining core counts are \(27{,}819,\ 3{,}627,\ 985,\ 797,\ 0\) across rounds 6--9. The last step closes 83 individually and 714 collectively.\\[3pt]
+139 & Round 9 gives 14 subcritical and 39,113 supercritical cores above the initial tail cutoff. Rounds 9--11 close both classes as detailed below.\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Enumerating cores when 139 is absent}
+In this branch the support sieves in rounds 6, 8 and 9 cover \(y\) through
+\(10^6\), \(4\cdot10^6\) and \(10^7\), respectively. For \(y>10^7\),
+the mass inequality forces \(S>2-10^{-7}\). If \(p\) is the largest
+core prime and \(S_{59}^{*}\) is the reciprocal sum of the 59 least
+primes other than 139, then \(S\le S_{59}^{*}+1/p\). This bounds
+\(p\) by 778. To enumerate increasing lists of 60 primes, take each
+partial list and add the greatest possible mass of the unfilled
+positions. If the threshold is unreachable, discard the partial list.
+Final comparisons use integer cross-multiplication. The core contains 2,
+so \(F(M)\) is odd and \(F(M)\ne2M\). Independent enumerations in
+Python and JavaScript give 14 cores below \(S=2\) and 39,113 above.
+
+The 14 subcritical cores have bounded tails. Jacobi symbols exclude nine. The remaining five have no tail satisfying all local
+square tests. Of the 39,113 supercritical cores, 23,825 are excluded
+by negative Jacobi symbols on entire coefficients and a further
+9,016 by negative-symbol prime factors. From the resulting 6,272
+cores round 10 removes 4,800 distinct cores, leaving 1,472 with
+fixed identifiers.
+
+\subsection{Covering all tails in the final 1,472 cores}
+Write \(Y=10^{14}\). For \(y\le10^{13}\) the preceding rounds supply
+the low-tail exclusions. In the interval \(10^{13}<y\le Y\), the initial
+residue-class wheel retains 2,849,883,575,044 pairs \((M,y)\). Six further
+prime-modulus tests leave 711,971,635 pairs. The remaining support-prime
+conditions exclude them all. These counts include integer tails before
+any primality test on \(y\).
+
+For \(y>Y\), use the window \eqref{eq:window}. With \(K=2^{60}\) and
+integer weights \(\lfloor K/p\rfloor\), the discrepancy between the
+scaled mass of any subset and its total weight is less than 60. The
+search encloses the endpoints by integer square roots and allows 60
+units on the lower side. It enumerates pairs of subsets from two
+complementary prime lists and checks \(m^2+F(m)F(b)=M\) modulo
+\(2^{31}-1\) in the admissible orientation. Indeed, exactly one of
+\(m,b\) is even. If \(m\) is odd, reduction modulo 2 gives \(F(m)\)
+odd. If \(m\) is even, it gives \(F(b)\) even. As the core has 59
+odd prime factors, \(m\) contains an odd number of odd primes in either
+case. This fixes the orientation of each partition. For the resulting \(m,b\),
+dividing the first equality of \eqref{eq:split} by \(M\) gives
+\(m/b=1-rs\). The implementation bounds the left side by enclosing
+each prime between consecutive powers of 2 and the right side by using
+the integer reciprocal weights. Disjoint intervals discard the
+partition before the final modular test.
+
+Jacobi-symbol certificates exclude 328 whole cores. Modular-root and
+lattice tests exclude 202, including 16 from the first list. Together
+they exclude \(328+202-16=514\) of the 1,472 cores. The first
+subset search covers all 1,472 cores. The second covers the 958 still
+needing it. Their weight bins meet at index 7,590. A bin has index
+\(\lfloor(L-R)/2^{47}\rfloor\), with \(L\) the core-specific lower
+endpoint in integer-weight units and \(R\) the selected right weight. The first uses 36
+common primes on the left. The second moves two more primes (163 and
+167) from right to left. Moving selected weight \(e\ge0\) increases the
+left query from \(L-R\) to \(L-R+e\). Thus a
+subset beyond the first stage cannot drop below the second stage's
+starting bin. The archive checks the extremal bin indices and includes
+overlaps at bin edges.
+
+\begin{table}[ht]
+\centering\small
+\caption{High-tail search when the least omitted prime is 139. Counts refer to visits, so changing the left set can repeat a partition.}\label{tab:final}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Bins (half-open) & Cores & Window pairs & After orientation bounds & Modulus hits\\
+\midrule
+\([6966,7590)\) & 1,472 & 218,006,953 & 64,868,056 & 0\\
+\([7590,8188)\) & 958 & 522,085,263 & 163,604,723 & 0\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{proof}[Conclusion of the computer-assisted proof of Theorem B]
+A solution omitting a prime at most 139 has a unique least omitted
+prime. The mass bound excludes all those through 73. The finite
+exclusions in Table~\ref{tab:branches} and the tail coverage in
+Table~\ref{tab:final} exhaust the rest. In the final high-tail search
+an exact equality would give a congruence hit, and both lists of hits
+are empty. Every prime through 139 must therefore occur.
+\end{proof}
+The 34 forced primes occupy 34 of the 61 positions. The other 27
+primes and the partition into \(P\) and \(Q\) remain undetermined.
+For example, it remains open whether 149 can be absent at size 61.
+
+\appendix
+\section{Reproducing the computations}\label{sec:verification}
+The supplement contains the editable manuscript and two standalone
+Python programs. From its directory run
+\begin{verbatim}
+python3 check_odd.py
+python3 check_witness.py
+\end{verbatim}
+The first program enumerates odd primes by trial division, computes the
+mass bounds as exact fractions, and evaluates all the signs in
+\eqref{eq:certificate} by quadratic reciprocity. The second verifies primality,
+divisibility and the Euler-criterion residue for the single worked
+example, core 36,793. Both run
+with Python's standard library. In the original archive,
+\file{odd1412.py} with the option \verb|--regenerate| constructs the
+character mask by elimination using tables of squares.
+
+The separate round-11 archive \cite{archive} contains the large computation.
+The file \file{VERIFICATION.md} identifies the programs and records for
+each step. From the archive root, run
+\begin{verbatim}
+python3 r9_audit.py
+python3 r10_audit.py
+python3 r11_audit.py
+\end{verbatim}
+They check recorded counts, identifiers and set operations. Passing
+them does not independently regenerate every production shard. The
+large-tail generator, controls on smaller moduli, and checks on the
+expected number of subset visits are in \file{r11_high/}. Theorem B
+depends on those computations as well as the reductions in this paper.
+A Lean formalization of these two restrictions remains to be carried out.
+
+\begin{thebibliography}{9}
+\bibitem{barbeau}
+E. J. Barbeau, Expressing one as a sum of distinct reciprocals: comments
+and a bibliography, \textit{Eureka} (Ottawa) \textbf{3} (1977), no.~7,
+178--181.
+\href{https://cms.math.ca/wp-content/uploads/crux-pdfs/Crux_v3n07_Aug.pdf}{Journal scan}.
+\bibitem{ua}
+V. Ufnarovski and B. \AA hlander, How to differentiate a number,
+\textit{J. Integer Seq.} \textbf{6} (2003), Article 03.3.4.
+\href{https://cs.uwaterloo.ca/journals/JIS/VOL6/Ufnarovski/ufnarovski.html}{Journal article}.
+\bibitem{bonfioli}
+V. Bonfioli, \textit{On the equation \(n''=n\) and a problem of Erd\H{o}s
+and Barbeau on products of prime-reciprocal sums}, preprint,
+version 1.76.2, October 18, 2026.
+\href{https://github.com/ElVec1o/erdos307}{Manuscript and code},
+\href{https://doi.org/10.5281/zenodo.20684626}{archived releases}.
+\bibitem{problem}
+T. F. Bloom (ed.), Erd\H{o}s Problems, entry 307.
+\url{https://www.erdosproblems.com/307}.
+\bibitem{archive}
+\textit{Erd\H{o}s 307 research and verification archive}, rounds 1--11,
+November 2026. Project data and source code, supplied separately.
+SHA-256 digest (concatenate the two lines):
+\par\noindent{\small\ttfamily 969ead09cb9d91dc0197a0709874de33\\9cf5930cb9587ce8cebcb037b3943bfa}.
+\end{thebibliography}
+
+\paragraph{Use of AI.}
+AI tools assisted with the mathematical arguments and verification code
+and were used to check the short certificates against the project records.
+The round-11 archive supplies the large-scale computation results.
+The manuscript awaits independent human review and has not been submitted
+to a journal.
+\end{document}
